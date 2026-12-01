@@ -1,0 +1,24 @@
+{% extends "tareas/base.html" %}
+{% block title %}Listado de tareas | TaskFlow Data{% endblock %}
+{% block content %}
+<h2>Listado de tareas</h2>
+<p class="muted">Las tareas se consultan directamente desde la base de datos SQLite.</p>
+<a class="btn" href="{% url 'crear' %}">Crear nueva tarea</a>
+{% if tareas %}
+<table>
+    <thead><tr><th>ID</th><th>Descripción</th><th>Estado</th><th>Fecha de creación</th></tr></thead>
+    <tbody>
+    {% for tarea in tareas %}
+        <tr>
+            <td>{{ tarea.id }}</td>
+            <td>{{ tarea.descripcion }}</td>
+            <td class="estado">{{ tarea.get_estado_display }}</td>
+            <td>{{ tarea.fecha_creacion|date:"d/m/Y H:i" }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="muted">Todavía no hay tareas registradas. Crea la primera para comenzar.</p>
+{% endif %}
+{% endblock %}

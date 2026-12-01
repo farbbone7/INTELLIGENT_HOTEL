@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}TaskFlow Data 3.0{% endblock %}</title>
+    <style>
+        *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#253047}
+        header{background:#253b67;color:white;padding:22px max(6%,calc((100% - 1000px)/2))}
+        header h1{margin:0;font-size:25px}nav{margin-top:12px}nav a{color:white;margin-right:18px;text-decoration:none}
+        main{max-width:1000px;margin:35px auto;padding:0 20px}.panel{background:white;padding:26px;border-radius:12px;box-shadow:0 4px 18px #1c315014}
+        h2{margin-top:0}.btn{display:inline-block;background:#3159a5;color:white;padding:10px 16px;border:0;border-radius:7px;text-decoration:none;cursor:pointer}
+        input,select{width:100%;padding:12px;border:1px solid #cbd3e1;border-radius:7px;margin:8px 0 16px}
+        table{width:100%;border-collapse:collapse;margin-top:20px}th,td{text-align:left;padding:12px;border-bottom:1px solid #e5e9f0}
+        .estado{font-weight:bold}.mensaje{padding:12px;background:#e9f5ed;border-radius:7px;margin-bottom:12px}.error{background:#fff0ef}
+        .muted{color:#65718a}footer{text-align:center;padding:24px;color:#65718a}
+        @media(max-width:600px){table{font-size:13px}th,td{padding:8px}}
+    </style>
+</head>
+<body>
+<header>
+    <h1>TaskFlow Data 3.0</h1>
+    <nav><a href="{% url 'listar' %}">Listado de tareas</a><a href="{% url 'crear' %}">Nueva tarea</a><a href="/api/tareas/">API REST</a></nav>
+</header>
+<main>
+    {% if messages %}{% for message in messages %}
+        <div class="mensaje {% if message.tags == 'error' %}error{% endif %}">{{ message }}</div>
+    {% endfor %}{% endif %}
+    <section class="panel">{% block content %}{% endblock %}</section>
+</main>
+<footer>TaskFlow Data 3.0 · Persistencia con Django ORM y SQLite</footer>
+</body>
+</html>

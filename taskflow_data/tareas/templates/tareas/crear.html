@@ -1,0 +1,12 @@
+{% extends "tareas/base.html" %}
+{% block title %}Crear tarea | TaskFlow Data{% endblock %}
+{% block content %}
+<h2>Crear nueva tarea</h2>
+<form method="post">
+    {% csrf_token %}
+    <label for="descripcion">Descripción de la tarea</label>
+    <input id="descripcion" name="descripcion" type="text" maxlength="255" value="{{ descripcion|default:'' }}" placeholder="Escribe la tarea que deseas registrar" required>
+    <button class="btn" type="submit">Guardar tarea</button>
+    <a href="{% url 'listar' %}" style="margin-left:12px;color:#3159a5">Cancelar</a>
+</form>
+{% endblock %}
